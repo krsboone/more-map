@@ -60,7 +60,8 @@ class Handoff:
     tags: list[str]
     created: Optional[date]
     updated: Optional[date]
-    expires_after: Optional[str] = None
+    expires_after: Optional[str] = None   # legacy (pre-0.7)
+    expires: Optional[str] = None         # v0.7: YYYY-MM-DD
 
 
 @dataclass
@@ -186,6 +187,7 @@ def load_handoffs(more_path: Path) -> list[Handoff]:
             created=_to_date(fm.get('created')),
             updated=_to_date(fm.get('updated')),
             expires_after=fm.get('expires_after'),
+            expires=fm.get('expires'),
         ))
     return handoffs
 
@@ -232,7 +234,7 @@ def load_experiences(more_path: Path) -> list[Experience]:
 
 # Handoff statuses recognized by the spec, in display order. Anything else
 # (including stray values) is grouped under 'unknown' rather than dropped.
-HANDOFF_STATUS_ORDER = ['active', 'partial', 'resolved', 'superseded', 'expired', 'deprecated']
+HANDOFF_STATUS_ORDER = ['active', 'partial', 'parked', 'resolved', 'superseded', 'expired', 'deprecated']
 
 INDEX_MAX_LINES = 200
 STALE_DAYS = 30

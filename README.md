@@ -8,7 +8,7 @@ Parses journal entries, handoffs, constraints, experience memories, and tags
 from a More Protocol directory and renders:
 
 - **Session timeline** — dates, tone, and what was built each session
-- **Handoffs** — grouped by status (active / partial / resolved / superseded / expired / deprecated), with a staleness flag for `active`/`partial` handoffs that haven't been touched in a while
+- **Handoffs** — grouped by status (active / partial / parked / resolved / superseded / expired / deprecated), with a staleness flag for `active`/`partial` handoffs that haven't been touched in a while
 - **Constraints** — binding rules currently in force, with scope (global / project) and any exemptions
 - **Growth** — a timeline of `experience` memories, marking shifts in understanding over time
 - **Topic threads** — tags ranked by frequency across sessions, handoffs, constraints, and experience memories
@@ -23,7 +23,7 @@ Requires a directory conforming to the **[More Protocol](https://github.com/krsb
 
 - `MEMORY.md` — the index, for a line-count health check
 - `journal/*.md` — session entries with frontmatter (`date`, `tags`) and section headings (`## Tone`, `## What we built`, etc.)
-- `handoff/*.md` — handoff files with frontmatter (`id`, `status`, `subject`, `tags`, `created`, `updated`, `expires_after`)
+- `handoff/*.md` — handoff files with frontmatter (`id`, `status`, `subject`, `tags`, `created`, `updated`, `expires`; legacy `expires_after` still read)
 - `constraints/*.md` — constraint files with frontmatter (`id`, `subject`, `scope`, `project`, `exempt`, `tags`)
 - `experience/*.md` — experience files with frontmatter (`id`, `subject`, `created`, `tags`)
 
